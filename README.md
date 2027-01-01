@@ -4,7 +4,7 @@ Halaman ucapan Lebaran dari **Aji & Keluarga**, lengkap dengan takbiran.
 
 **Buka halamannya: https://adjie007.github.io/ucapan/**
 
-[![Masjid dan ketupat dengan ucapan Selamat Hari Raya Idul Fitri](preview.jpg)](https://adjie007.github.io/ucapan/)
+[![Keluarga di depan masjid dengan ucapan Selamat Hari Raya Idul Fitri](preview.jpg)](https://adjie007.github.io/ucapan/)
 
 ## Isi halaman
 
