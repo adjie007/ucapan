@@ -183,35 +183,55 @@ document.addEventListener("fullscreenchange", () => {
   penuh.setAttribute("aria-label", nama); penuh.title = nama;
 });
 
-// Takbiran tertanam di file ini dan diputar lewat Web Audio, yang tetap jalan
-// di browser atau pratinjau yang menolak elemen <audio> dari file lokal.
+// Takbiran tertanam di file ini. Diputar lewat elemen <audio>, yang membacanya sedikit demi
+// sedikit sehingga lancar di Firefox. Web Audio hanya cadangan bila <audio> ditolak.
 const tombol = document.getElementById("putar");
 tombol.hidden = false; // tanpa JavaScript, tombolnya tidak tampil karena tidak bisa bekerja
-let ac, sumber, siap, nyala = false;
-function muat() {
+let lagu, ac, sumber, cadangan = false, nyala = false;
+function data() {
   const b = atob(document.getElementById("data-takbir").textContent.trim()), d = new Uint8Array(b.length);
   for (let i = 0; i < b.length; i++) d[i] = b.charCodeAt(i);
-  return new Promise((ya, tidak) => ac.decodeAudioData(d.buffer, ya, tidak));
+  return d;
+}
+function lewatAudio() {
+  if (!lagu) {
+    lagu = new Audio(URL.createObjectURL(new Blob([data()], { type: "audio/mpeg" })));
+    lagu.loop = true;
+    // dijeda dari luar, misalnya telepon masuk atau tombol earphone
+    lagu.onpause = () => { if (nyala) jeda(); };
+  }
+  return lagu.play(); // harus langsung saat diketuk
+}
+async function lewatWebAudio() {
+  ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+  const izin = ac.resume();
+  if (!sumber) {
+    const isi = await new Promise((ya, tidak) => ac.decodeAudioData(data().buffer, ya, tidak));
+    if (!sumber) { sumber = ac.createBufferSource(); sumber.buffer = isi; sumber.loop = true; sumber.connect(ac.destination); sumber.start(); }
+  }
+  await Promise.race([izin, new Promise((_, tidak) => setTimeout(tidak, 3000))]);
 }
 async function putar() {
   nyala = true;
+  tombol.textContent = "Menyiapkan suara";
   try {
     // iPhone: tetap berbunyi walau tombol senyap aktif, bila didukung
     try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
-    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
-    const izin = ac.resume(); // harus langsung saat diketuk
-    if (!sumber) {
-      tombol.textContent = "Menyiapkan suara";
-      const isi = await (siap = siap || muat());
-      if (!sumber) { sumber = ac.createBufferSource(); sumber.buffer = isi; sumber.loop = true; sumber.connect(ac.destination); sumber.start(); }
+    if (!cadangan) {
+      try { await lewatAudio(); }
+      catch (e) {
+        if (!nyala) return; // dijeda sebelum sempat berbunyi
+        if (e.name === "NotAllowedError") throw e;
+        cadangan = true;
+      }
     }
-    await izin;
-    if (nyala) tombol.textContent = "Jeda takbiran"; else ac.suspend();
+    if (cadangan) await lewatWebAudio();
+    if (nyala) tombol.textContent = "Jeda takbiran"; else jeda();
   } catch (e) {
-    nyala = false; siap = null; tombol.textContent = "Suara gagal, coba lagi";
+    nyala = false; tombol.textContent = "Suara gagal, coba lagi";
   }
 }
-function jeda() { nyala = false; if (ac) ac.suspend(); tombol.textContent = "Putar takbiran"; }
+function jeda() { nyala = false; if (lagu) lagu.pause(); if (ac) ac.suspend(); tombol.textContent = "Putar takbiran"; }
 tombol.onclick = () => nyala ? jeda() : putar();
 // Browser HP baru mengizinkan suara setelah layar diketuk, jadi ketukan pertama di mana saja memulainya.
 addEventListener("click", function awal(e) { removeEventListener("click", awal); if (!e.target.closest("button")) putar(); });
