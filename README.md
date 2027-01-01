@@ -10,7 +10,7 @@ Halaman ucapan Lebaran dari **Aji & Keluarga**, lengkap dengan takbiran.
 
 - Ucapan Idul Fitri, doa *taqabbalallahu minna wa minkum* beserta artinya, dan permohonan maaf lahir batin.
 - Takbiran yang diputar berulang. Ketuk tombol **Putar takbiran** atau bagian mana saja di layar untuk memulainya, karena browser HP memblokir suara otomatis.
-- Ilustrasi masjid dan ketupat yang berayun. Animasinya berhenti jika perangkat diatur untuk mengurangi gerakan.
+- Ilustrasi keluarga di depan masjid, dengan ketupat yang berayun. Animasinya berhenti jika perangkat diatur untuk mengurangi gerakan.
 - Ukuran huruf yang menyesuaikan layar, tegak maupun mendatar.
 - Tombol layar penuh, di browser yang mendukungnya.
 
