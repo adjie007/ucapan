@@ -659,6 +659,20 @@
       .dock-btn svg { width: 2.2vmin; height: 2.2vmin; }
     }
 
+    /* HP panjang: teks sedikit lebih besar dan gambar lebih tinggi agar tidak ada ruang kosong */
+    @media (max-aspect-ratio: 12/25) and (max-width: 599px) and (min-height: 880px) {
+      main.stage { padding-left: 20px; padding-right: 20px; justify-content: space-evenly; }
+      .copy-col { gap: 1.6vh; }
+      .badge-eyebrow { font-size: 3.1vw; }
+      h1.headline { font-size: 10vw; }
+      .arab { font-size: 7.4vw; }
+      .arab-meaning { font-size: 3.6vw; }
+      .body-copy { font-size: 3.9vw; }
+      .sig-label { font-size: 3.5vw; }
+      .sig-name { font-size: 6vw; }
+      .art-card { --rasio: 1.05; }
+    }
+
     /* Ketupat di keempat sudut */
     .sudut {
       position: fixed;
