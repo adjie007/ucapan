@@ -932,14 +932,6 @@
         <span class="btn-label">Kembang api</span>
       </button>
 
-      <button type="button" class="dock-btn" id="btn-copy" title="Salin teks ucapan">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-        </svg>
-        <span class="btn-label">Salin</span>
-      </button>
-
       <button type="button" class="dock-btn icon-only" id="btn-fullscreen" title="Layar penuh" aria-label="Layar penuh">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" id="fs-icon">
           <path d="M8 3H5a2 2 0 0 0-2 2v3" />
@@ -968,7 +960,6 @@
         btnAudio: document.getElementById("btn-audio"),
         audioLabel: document.getElementById("audio-label"),
         btnSparkle: document.getElementById("btn-sparkle"),
-        btnCopy: document.getElementById("btn-copy"),
         btnFs: document.getElementById("btn-fullscreen"),
         toast: document.getElementById("toast"),
         canvas: document.getElementById("sparkle-canvas")
@@ -981,28 +972,6 @@
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => el.toast.classList.remove("show"), 2300);
       }
-
-      // Copy Greeting Text
-      el.btnCopy.addEventListener("click", async () => {
-        const text = `${el.eyebrow.textContent.trim()} Idul Fitri ${el.year.textContent.trim()}\nتَقَبَّلَ اللهُ مِنَّا وَمِنْكُمْ\n(Semoga Allah menerima amal ibadah kami dan Anda.)\n\n${el.body.textContent.trim()}\n\nSalam hangat,\n${el.sender.textContent.trim()}`;
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            await navigator.clipboard.writeText(text);
-          } else {
-            const ta = document.createElement("textarea");
-            ta.value = text;
-            ta.style.position = "fixed";
-            ta.style.opacity = "0";
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand("copy");
-            document.body.removeChild(ta);
-          }
-          showToast("Teks ucapan disalin");
-        } catch (err) {
-          showToast("Gagal menyalin teks");
-        }
-      });
 
       // Fullscreen Toggle
       if (!document.fullscreenEnabled && !document.webkitFullscreenEnabled) {
