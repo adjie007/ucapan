@@ -639,6 +639,26 @@
       .body-copy { line-height: 1.45; max-width: none; }
       .signature { flex-direction: row; align-items: baseline; gap: 8px; margin-top: 0; padding-top: 5px; }
     }
+    /* Tablet tegak: ucapan dan gambar ikut membesar agar layar terisi */
+    @media (max-aspect-ratio: 1/1) and (min-width: 600px) and (min-height: 800px) {
+      main.stage { justify-content: space-evenly; }
+      .copy-col { gap: 1.6vmin; }
+      .arabic-block { border-left: none; border-top: 2px solid var(--accent); border-radius: 0 0 14px 14px; text-align: center; }
+      .arab { text-align: center; }
+      .signature { align-items: center; }
+      .badge-eyebrow { font-size: 2vmin; }
+      h1.headline { font-size: 8.4vmin; }
+      .arab { font-size: 5.6vmin; }
+      .arab-meaning { font-size: 2.3vmin; }
+      .body-copy { font-size: 2.7vmin; }
+      .sig-label { font-size: 2.2vmin; }
+      .sig-name { font-size: 4vmin; }
+      .art-col { flex: 0 1 60vmin; }
+      .art-card { width: min(100cqw, 100cqh * var(--rasio)); }
+      .dock-btn { font-size: 1.9vmin; }
+      .dock-btn svg { width: 2.2vmin; height: 2.2vmin; }
+    }
+
     /* Ketupat di keempat sudut */
     .sudut {
       position: fixed;
