@@ -436,28 +436,6 @@
       flex-shrink: 0;
     }
 
-    /* Equalizer Bars */
-    .eq-bars {
-      display: inline-flex;
-      align-items: flex-end;
-      gap: 2px;
-      height: 13px;
-      width: 13px;
-    }
-
-    .eq-bars span {
-      display: block;
-      width: 2.5px;
-      height: 4px;
-      border-radius: 2px;
-      background: currentColor;
-      transition: height 0.2s ease;
-    }
-
-    .is-playing .eq-bars span:nth-child(1) { animation: eq 0.7s ease-in-out infinite alternate; }
-    .is-playing .eq-bars span:nth-child(2) { animation: eq 0.5s 0.2s ease-in-out infinite alternate; }
-    .is-playing .eq-bars span:nth-child(3) { animation: eq 0.8s 0.1s ease-in-out infinite alternate; }
-
     /* Toast */
     .toast {
       position: fixed;
@@ -523,11 +501,6 @@
     @keyframes fadeIn {
       from { opacity: 0; }
       to { opacity: 1; }
-    }
-
-    @keyframes eq {
-      from { height: 3px; }
-      to { height: 13px; }
     }
 
     /* Responsive: Portrait / Mobile */
@@ -918,7 +891,6 @@
   <footer class="dock-wrap">
     <nav class="dock" aria-label="Kontrol kartu ucapan">
       <button type="button" class="dock-btn" id="btn-audio" aria-pressed="false" hidden>
-        <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
         <span class="btn-label" id="audio-label">Putar takbiran</span>
       </button>
 
