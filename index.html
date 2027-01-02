@@ -1107,15 +1107,82 @@
         });
       }
 
+      // Suara kembang api dibuat langsung oleh browser (Web Audio), terpisah dari takbiran.
+      let suara, desis, keluaran;
+      function siapkanSuara() {
+        const Konteks = window.AudioContext || window.webkitAudioContext;
+        if (!Konteks) return;
+        if (!suara) {
+          suara = new Konteks();
+          desis = suara.createBuffer(1, suara.sampleRate, suara.sampleRate);
+          const d = desis.getChannelData(0);
+          for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+          keluaran = suara.createDynamicsCompressor(); // mencegah pecah saat letusan bertumpuk
+          keluaran.connect(suara.destination);
+        }
+        if (suara.state === "suspended") suara.resume();
+      }
+
+      function volume(mulai, puncak, naik, lama) {
+        const g = suara.createGain();
+        g.gain.setValueAtTime(0.0001, mulai);
+        g.gain.exponentialRampToValueAtTime(puncak, mulai + naik);
+        g.gain.exponentialRampToValueAtTime(0.0001, mulai + lama);
+        g.connect(keluaran);
+        return g;
+      }
+
+      function derau(mulai, lama, jenis, frekuensi, gain) {
+        const n = suara.createBufferSource();
+        const f = suara.createBiquadFilter();
+        n.buffer = desis;
+        f.type = jenis;
+        f.frequency.value = frekuensi;
+        n.connect(f);
+        f.connect(gain);
+        n.start(mulai, Math.random() * 0.4);
+        n.stop(mulai + lama);
+      }
+
+      function bunyiNaik() {
+        if (!suara) return;
+        const t = suara.currentTime;
+        const o = suara.createOscillator();
+        o.frequency.setValueAtTime(500, t);
+        o.frequency.exponentialRampToValueAtTime(1500, t + 0.7);
+        o.connect(volume(t, 0.05, 0.1, 0.75));
+        o.start(t);
+        o.stop(t + 0.8);
+      }
+
+      function bunyiLetus() {
+        if (!suara) return;
+        const t = suara.currentTime;
+        derau(t, 0.5, "lowpass", 900, volume(t, 0.7, 0.01, 0.5));
+        const o = suara.createOscillator();
+        o.frequency.setValueAtTime(140, t);
+        o.frequency.exponentialRampToValueAtTime(45, t + 0.35);
+        o.connect(volume(t, 0.5, 0.01, 0.4));
+        o.start(t);
+        o.stop(t + 0.45);
+        // gemeretak percikan
+        for (let i = 0; i < 22; i++) {
+          const k = t + 0.15 + Math.random() * 0.8;
+          derau(k, 0.04, "highpass", 2500, volume(k, 0.12, 0.002, 0.035));
+        }
+      }
+
       // Satu roket naik, lalu meledak jadi kembang api di titik puncaknya.
       function luncurkan() {
         const puncak = height * (0.12 + Math.random() * 0.33);
         const x = width * (0.15 + Math.random() * 0.7);
         const g = 0.12;
         roket.push({ x, y: height, vy: -Math.sqrt(2 * g * (height - puncak)), g });
+        bunyiNaik();
       }
 
       function meledak(x, y) {
+        bunyiLetus();
         const rgb = warna[Math.floor(Math.random() * warna.length)];
         const besar = Math.min(width, height) / 130;
         for (let i = 0; i < 70; i++) {
@@ -1136,6 +1203,7 @@
 
       let antrean = [];
       el.btnSparkle.addEventListener("click", () => {
+        siapkanSuara(); // harus langsung saat diketuk
         antrean.forEach(clearTimeout);
         antrean = [0, 250, 500, 850, 1100, 1500, 1750].map((t) => setTimeout(luncurkan, t));
         showToast("Selamat Idul Fitri!");
