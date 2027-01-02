@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://adjie007.github.io/ucapan/">
 <meta property="og:title" content="Selamat Hari Raya Idul Fitri 1448 H">
 <meta property="og:description" content="Mohon maaf lahir dan batin. Salam hangat dari Aji &amp; Keluarga.">
-<meta property="og:image" content="https://adjie007.github.io/ucapan/preview.jpg?v=3">
+<meta property="og:image" content="https://adjie007.github.io/ucapan/preview.jpg?v=4">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -656,11 +656,37 @@
 
     /* layar mendatar: dua kolom */
     @media (min-aspect-ratio: 1/1) {
-      main.stage { grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr); grid-template-rows: minmax(0, 1fr); text-align: left; }
+      main.stage { grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr); grid-template-rows: minmax(0, 1fr); text-align: left; padding-left: max(6vw, calc(9vmin + 30px)); }
       .copy-col { align-items: flex-start; align-self: center; }
       .arabic-block { border-left: 2.5px solid var(--accent); border-top: none; border-radius: 0 14px 14px 0; text-align: left; }
       .arab { text-align: right; }
       .signature { align-items: flex-start; }
+    }
+    /* Ketupat di keempat sudut */
+    .sudut {
+      position: fixed;
+      z-index: 2;
+      width: clamp(34px, 9vmin, 84px);
+      height: auto;
+      pointer-events: none;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+      transform-origin: 50% 0;
+      animation: ayun 3s ease-in-out infinite alternate;
+    }
+
+    .sudut.atas { top: 0; }
+    .sudut.bawah { bottom: clamp(12px, 2vw, 22px); }
+    .sudut.kiri { left: clamp(4px, 1.4vw, 20px); }
+    .sudut.kanan { right: clamp(4px, 1.4vw, 20px); animation-delay: -1.5s; }
+
+    /* HP tegak: ketupat bawah naik supaya tidak tertutup tombol */
+    @media (max-aspect-ratio: 1/1) and (max-width: 600px) {
+      .sudut.bawah { bottom: 84px; }
+    }
+
+    @keyframes ayun {
+      from { transform: rotate(-5deg); }
+      to { transform: rotate(5deg); }
     }
   </style>
 </head>
@@ -670,6 +696,20 @@
   <div class="ambient-glow glow-2" aria-hidden="true"></div>
   <canvas id="sparkle-canvas" aria-hidden="true"></canvas>
   <div class="editorial-frame" aria-hidden="true"></div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="ketupat-sudut" viewBox="0 0 72 124">
+      <path d="M36 0V14" stroke="#e8c56b" stroke-width="2" />
+      <path d="M36 80C33 96 24 102 21 120M36 80C37 98 42 106 40 122M36 80C40 94 50 100 53 115" fill="none" stroke="#e8c56b" stroke-width="2.6" stroke-linecap="round" />
+      <g transform="translate(36 13) rotate(45)" stroke="#7a5c1c" stroke-width="1">
+        <path fill="#e8c56b" d="M0 0h12v12h-12zM24 0h12v12h-12zM12 12h12v12h-12zM36 12h12v12h-12zM0 24h12v12h-12zM24 24h12v12h-12zM12 36h12v12h-12zM36 36h12v12h-12z" />
+        <path fill="#3b8a47" d="M12 0h12v12h-12zM36 0h12v12h-12zM0 12h12v12h-12zM24 12h12v12h-12zM12 24h12v12h-12zM36 24h12v12h-12zM0 36h12v12h-12zM24 36h12v12h-12z" />
+      </g>
+    </symbol>
+  </svg>
+  <svg class="sudut atas kiri" viewBox="0 0 72 124" aria-hidden="true"><use href="#ketupat-sudut" /></svg>
+  <svg class="sudut atas kanan" viewBox="0 0 72 124" aria-hidden="true"><use href="#ketupat-sudut" /></svg>
+  <svg class="sudut bawah kiri" viewBox="0 0 72 124" aria-hidden="true"><use href="#ketupat-sudut" /></svg>
+  <svg class="sudut bawah kanan" viewBox="0 0 72 124" aria-hidden="true"><use href="#ketupat-sudut" /></svg>
 
   <!-- Rising Geometric Ketupat Ornaments (Bottom to Top) -->
   <div class="ketupat-layer" aria-hidden="true">
